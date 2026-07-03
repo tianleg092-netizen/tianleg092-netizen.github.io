@@ -1,56 +1,665 @@
+
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f5ef">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="我的衣柜">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f5ef" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="我的衣柜" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <title>我的电子衣柜</title>
-<style>
-:root{--bg:#f7f5ef;--card:#fffdf8;--ink:#24231f;--muted:#706b61;--line:#ded6c8;--green:#126b62;--green2:#0b4f49;--orange:#b95c2c;--red:#a53636}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 14px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.k{margin:0 0 4px;color:var(--orange);font-size:12px;font-weight:800;letter-spacing:0}.top h1{margin:0;font-size:clamp(28px,6vw,42px);letter-spacing:0}.hint{margin:4px 0 0;color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}.stats div,.panel,.empty,.card{background:var(--card);border:1px solid var(--line);border-radius:8px}.stats div{padding:12px}.stats b{display:block;font-size:24px}.stats span{color:var(--muted);font-size:13px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;background:#ebe5d8;border:1px solid var(--line);border-radius:8px;margin-bottom:12px}.tabs button,.btn,.file{border:1px solid transparent;border-radius:8px;min-height:42px;padding:9px 12px;font-weight:800}.tabs button{background:transparent;color:var(--muted)}.tabs .on{background:var(--card);color:var(--ink);box-shadow:0 4px 12px rgba(44,37,23,.08)}.view{display:none}.view.on{display:block}.bar,.outfitCtl{display:grid;grid-template-columns:1fr 150px;gap:8px;margin-bottom:10px}.outfitCtl{grid-template-columns:1fr 1fr auto}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}label{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:800}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:11px 12px;outline-color:var(--green)}textarea{resize:vertical}.btn{background:var(--green);color:white}.btn:active{background:var(--green2)}.sub,.file{background:var(--card);border-color:var(--line);color:var(--ink)}.danger{background:#fff8f6;border-color:#e4b4aa;color:var(--red)}.file{display:inline-grid;place-items:center;width:max-content}.file input{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:10px}.card{overflow:hidden}.photo{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,rgba(18,107,98,.12),rgba(185,92,44,.12)),#ede8dd}.photo img{width:100%;height:100%;object-fit:cover;display:block}.ph{height:100%;display:grid;place-items:center;color:var(--muted);font-weight:800}.badge{position:absolute;left:7px;bottom:7px;border-radius:999px;padding:5px 8px;background:rgba(255,253,248,.92);color:var(--green2);font-size:12px;font-weight:800}.meta{padding:10px}.title{margin:0 0 8px;font-weight:850;line-height:1.25;min-height:2.5em}.small{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px}.empty,.panel{padding:15px}.panel h2{margin:0 0 8px;font-size:18px}.panel p{margin:0 0 10px;color:var(--muted);line-height:1.55}.form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.form .wide{grid-column:1/-1}.outfit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.slot{border:1px dashed var(--line);border-radius:8px;padding:10px;background:#fbf8f0}.slot h3{margin:0 0 8px;font-size:15px}.slot img,.slot .ph{width:100%;aspect-ratio:1/1;border-radius:8px;background:#eee8da;object-fit:cover}.slot p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.35}.note{color:var(--muted);font-size:13px;line-height:1.5}.toast{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));background:#24231f;color:white;border-radius:8px;padding:12px;text-align:center;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}@media(max-width:700px){.bar,.outfitCtl,.form,.outfit{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding:10px}.tabs button{padding:8px 6px}}
-</style>
+<style>:root{color-scheme:light;--bg:#f7f5ef;--surface:#fffdf8;--ink:#24231f;--muted:#6f6a5f;--line:#dfd8ca;--accent:#126b62;--accent-strong:#0b4f49;--warm:#b95c2c;--danger:#a53636;--shadow:0 14px 34px rgba(35,30,20,0.1);}*{box-sizing:border-box;}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}button,input,select,textarea{font:inherit;}button{cursor:pointer;}.app-shell{width:min(1120px,100%);margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 28px;}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;}.kicker{margin:0 0 3px;color:var(--warm);font-size:0.78rem;font-weight:700;letter-spacing:0;text-transform:uppercase;}h1,h2,p{margin-top:0;}h1{margin-bottom:0;font-size:clamp(1.75rem,5vw,2.7rem);letter-spacing:0;}h2{font-size:1.1rem;margin-bottom:8px;}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}.summary-grid article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 12px;}.summary-grid span{display:block;font-size:1.65rem;font-weight:800;}.summary-grid p{margin:3px 0 0;color:var(--muted);font-size:0.85rem;}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;margin-bottom:16px;background:#ebe5d8;border:1px solid var(--line);border-radius:8px;}.tab,.ghost-btn,.primary-btn,.secondary-btn,.danger-btn,.file-btn,.icon-btn{min-height:42px;border:1px solid transparent;border-radius:8px;padding:9px 13px;font-weight:700;}.tab{background:transparent;color:var(--muted);}.tab.active{background:var(--surface);color:var(--ink);box-shadow:0 4px 12px rgba(44,37,23,0.08);}.view{display:none;}.view.active{display:block;}.toolbar,.outfit-controls{display:grid;grid-template-columns:1fr minmax(130px,180px);gap:10px;margin-bottom:10px;}.outfit-controls{grid-template-columns:1fr 1fr auto;}.search-box,label{display:grid;gap:6px;color:var(--muted);font-size:0.82rem;font-weight:700;}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:11px 12px;outline-color:var(--accent);}textarea{resize:vertical;}.quick-actions,.import-actions,.settings-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}.primary-btn{background:var(--accent);color:white;}.primary-btn:active{background:var(--accent-strong);}.secondary-btn,.ghost-btn,.file-btn{background:var(--surface);border-color:var(--line);color:var(--ink);}.danger-btn{background:#fff8f6;border-color:#e4b4aa;color:var(--danger);}.file-btn{display:inline-grid;place-items:center;width:fit-content;}.file-btn input{display:none;}.closet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;}.item-card{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 20px rgba(35,30,20,0.06);}.item-card button{width:100%;height:100%;padding:0;border:0;background:transparent;text-align:left;color:inherit;}.item-photo{position:relative;aspect-ratio:1 / 1;background:linear-gradient(135deg,rgba(18,107,98,0.12),rgba(185,92,44,0.12)),#ede8dd;}.item-photo img{width:100%;height:100%;object-fit:cover;display:block;}.placeholder{display:grid;place-items:center;height:100%;color:var(--muted);font-weight:800;}.badge{position:absolute;left:8px;bottom:8px;border-radius:999px;padding:5px 8px;background:rgba(255,253,248,0.92);color:var(--accent-strong);font-size:0.72rem;font-weight:800;}.item-meta{padding:10px;}.item-title{min-height:2.5em;margin:0 0 8px;font-weight:800;line-height:1.25;}.meta-row{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:0.78rem;}.empty-state,.import-panel,.note,.outfit-board{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;}.empty-state{grid-column:1 / -1;color:var(--muted);text-align:center;}.outfit-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;min-height:220px;}.outfit-slot{border:1px dashed var(--line);border-radius:8px;padding:10px;background:#fbf8f0;}.outfit-slot h3{margin:0 0 8px;font-size:0.9rem;}.outfit-slot img,.outfit-slot .placeholder{width:100%;aspect-ratio:1 / 1;border-radius:8px;background:#eee8da;object-fit:cover;}.outfit-name{margin:8px 0 0;color:var(--muted);font-size:0.82rem;line-height:1.35;}dialog{width:min(620px,calc(100% - 22px));max-height:min(820px,calc(100% - 22px));border:1px solid var(--line);border-radius:8px;padding:0;background:var(--surface);box-shadow:var(--shadow);}dialog::backdrop{background:rgba(31,27,21,0.4);}.item-form{display:grid;gap:13px;padding:16px;}.item-form header,.item-form menu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:0;}.item-form header h2{margin:0;}.icon-btn{width:42px;padding:0;background:#f2eee4;color:var(--ink);font-size:1.3rem;}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}.check-row{display:flex;align-items:center;gap:9px;color:var(--ink);}.check-row input{width:auto;}@media (max-width:680px){.toolbar,.outfit-controls{grid-template-columns:1fr;}.closet-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.outfit-board,.form-grid{grid-template-columns:1fr;}.summary-grid article{padding:11px 9px;}}</style>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><div><p class="k">Personal Closet</p><h1>我的电子衣柜</h1><p class="hint">手机本地保存，导入淘宝订单内容后自动归类，方便每天搭配。</p></div></header>
-<section class="stats"><div><b id="nAll">0</b><span>件衣物</span></div><div><b id="nImg">0</b><span>有图片</span></div><div><b id="nCat">0</b><span>类目</span></div></section>
-<nav class="tabs"><button class="on" data-tab="closet">衣柜</button><button data-tab="add">新增</button><button data-tab="import">导入</button><button data-tab="outfit">搭配</button></nav>
+<div class="app-shell">
+<header class="topbar">
+<div>
+<p class="kicker">Personal Closet</p>
+<h1>我的电子衣柜</h1>
+</div>
+<button id="installBtn" class="ghost-btn" hidden>安装</button>
+</header>
 <main>
-<section id="closet" class="view on"><div class="bar"><label>搜索<input id="q" placeholder="黑色西装、牛仔裤、通勤"></label><label>类目<select id="catFilter"><option value="all">全部</option></select></label></div><div class="row"><button class="btn" onclick="showTab('add')">新增衣物</button><button class="sub btn" id="missBtn">只看缺图</button><button class="sub btn" id="exportBtn">导出备份</button><label class="file">导入备份<input id="backup" type="file" accept="application/json"></label></div><div id="cards" class="grid"></div></section>
-<section id="add" class="view"><div class="panel"><h2 id="formTitle">新增衣物</h2><div class="form"><input id="editId" type="hidden"><label class="wide">商品标题<input id="title" placeholder="例如：黑色羊毛西装外套"></label><label>类目<select id="cat"></select></label><label>颜色<input id="color" placeholder="黑色、米色、牛仔蓝"></label><label>季节<select id="season"><option>春秋</option><option>夏</option><option>冬</option><option>四季</option></select></label><label>价格<input id="price" inputmode="decimal" placeholder="399"></label><label class="wide">图片链接<input id="imgUrl" placeholder="https://...jpg"></label><label class="file wide">上传本机物品图<input id="imgFile" type="file" accept="image/*"></label><label class="wide">标签<input id="tags" placeholder="通勤, 正式, 冬季"></label><label class="wide">备注<textarea id="note" rows="3" placeholder="尺码、版型、适合搭配..."></textarea></label></div><div class="row" style="margin-top:12px"><button class="btn" id="saveBtn">保存</button><button class="sub btn" id="resetBtn">清空表单</button><button class="danger btn" id="delBtn" style="display:none">删除这件</button></div></div></section>
-<section id="import" class="view"><div class="panel"><h2>从淘宝订单内容导入</h2><p>淘宝个人订单没有稳定公开的个人读取接口。这里支持你从淘宝订单页复制商品标题，或粘贴 CSV/表格内容；如果内容里有图片链接，会自动作为物品图保存。建议字段包含：商品标题、图片链接、店铺、价格、购买日期。</p><textarea id="importText" rows="10" placeholder="商品标题 图片链接 店铺 价格 购买日期"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="importBtn">识别并导入</button><button class="sub btn" id="sampleBtn">填入示例</button></div><p class="note">想要纯物品图时，淘宝订单图如果带模特，可以先把该件标为缺图，然后手动上传自己的平铺图或商品详情里的纯物品图。</p></div></section>
-<section id="outfit" class="view"><div class="outfitCtl"><label>场景<select id="occasion"><option>日常</option><option>通勤</option><option>正式</option><option>旅行</option><option>运动</option></select></label><label>季节<select id="wantSeason"><option value="all">不限</option><option>春秋</option><option>夏</option><option>冬</option><option>四季</option></select></label><button class="btn" id="mixBtn">搭配一下</button></div><div id="outfitBox" class="outfit"></div></section>
+<section class="summary-grid" aria-label="衣柜概览">
+<article>
+<span id="totalCount">0</span>
+<p>件物品</p>
+</article>
+<article>
+<span id="cleanImageCount">0</span>
+<p>有物品图</p>
+</article>
+<article>
+<span id="categoryCount">0</span>
+<p>类目</p>
+</article>
+</section>
+<nav class="tabs" aria-label="主要功能">
+<button class="tab active" data-view="closetView">衣柜</button>
+<button class="tab" data-view="outfitView">搭配</button>
+<button class="tab" data-view="importView">导入</button>
+<button class="tab" data-view="settingsView">备份</button>
+</nav>
+<section id="closetView" class="view active">
+<div class="toolbar">
+<label class="search-box">
+<span>搜索</span>
+<input id="searchInput" type="search" placeholder="黑色西装、牛仔裤、通勤..." />
+</label>
+<select id="categoryFilter" aria-label="类目筛选">
+<option value="all">全部类目</option>
+</select>
+</div>
+<div class="quick-actions">
+<button id="openAddBtn" class="primary-btn">新增衣物</button>
+<button id="needImageBtn" class="secondary-btn">只看缺图</button>
+</div>
+<div id="closetGrid" class="closet-grid" aria-live="polite"></div>
+</section>
+<section id="outfitView" class="view">
+<div class="outfit-controls">
+<select id="occasionSelect" aria-label="场景">
+<option value="日常">日常</option>
+<option value="通勤">通勤</option>
+<option value="正式">正式</option>
+<option value="旅行">旅行</option>
+<option value="运动">运动</option>
+</select>
+<select id="weatherSelect" aria-label="季节">
+<option value="all">不限季节</option>
+<option value="春秋">春秋</option>
+<option value="夏">夏</option>
+<option value="冬">冬</option>
+<option value="四季">四季</option>
+</select>
+<button id="shuffleBtn" class="primary-btn">搭配一下</button>
+</div>
+<div id="outfitBoard" class="outfit-board"></div>
+</section>
+<section id="importView" class="view">
+<div class="import-panel">
+<h2>从淘宝订单内容导入</h2>
+<p>支持粘贴订单标题、CSV 或表格复制内容。建议字段包含：商品标题、图片链接、店铺、价格、购买日期。</p>
+<textarea id="importText" rows="10" placeholder="示例：黑色羊毛西装外套	https://...jpg	店铺名	399	2026-01-10"></textarea>
+<div class="import-actions">
+<button id="importBtn" class="primary-btn">识别并导入</button>
+<button id="loadSampleBtn" class="secondary-btn">填入示例</button>
+</div>
+</div>
+</section>
+<section id="settingsView" class="view">
+<div class="settings-list">
+<button id="exportBtn" class="secondary-btn">导出备份 JSON</button>
+<label class="file-btn">
+导入备份 JSON
+<input id="backupInput" type="file" accept="application/json" />
+</label>
+<button id="clearBtn" class="danger-btn">清空本机衣柜</button>
+</div>
+<div class="note">
+数据默认只保存在本机浏览器里。安装到 iPhone 主屏幕后也能离线查看；换手机前请先导出备份。
+</div>
+</section>
 </main>
-</div><div id="toast" class="toast"></div>
+</div>
+<dialog id="itemDialog">
+<form id="itemForm" method="dialog" class="item-form">
+<header>
+<h2 id="dialogTitle">新增衣物</h2>
+<button value="cancel" class="icon-btn" aria-label="关闭">×</button>
+</header>
+<input id="itemId" type="hidden" />
+<label>
+商品标题
+<input id="titleInput" required placeholder="例如：灰色羊毛阔腿裤" />
+</label>
+<div class="form-grid">
+<label>
+类目
+<select id="categoryInput"></select>
+</label>
+<label>
+颜色
+<input id="colorInput" placeholder="黑色、米色、牛仔蓝..." />
+</label>
+<label>
+季节
+<select id="seasonInput">
+<option>春秋</option>
+<option>夏</option>
+<option>冬</option>
+<option>四季</option>
+</select>
+</label>
+<label>
+价格
+<input id="priceInput" inputmode="decimal" placeholder="399" />
+</label>
+</div>
+<label>
+物品图片链接
+<input id="imageInput" type="url" placeholder="https://...jpg" />
+</label>
+<label class="file-btn">
+上传本地物品图
+<input id="localImageInput" type="file" accept="image/*" />
+</label>
+<label>
+标签
+<input id="tagsInput" placeholder="通勤, 正式, 冬季" />
+</label>
+<label>
+备注
+<textarea id="notesInput" rows="3" placeholder="版型、尺码、适合搭配..."></textarea>
+</label>
+<label class="check-row">
+<input id="needsImageInput" type="checkbox" />
+需要补一张纯物品图
+</label>
+<menu>
+<button id="deleteItemBtn" type="button" class="danger-btn" hidden>删除</button>
+<button value="cancel" class="secondary-btn">取消</button>
+<button id="saveItemBtn" value="default" class="primary-btn">保存</button>
+</menu>
+</form>
+</dialog>
 <script>
-const KEY='iphone-personal-closet-v1';
-const CATS=['上衣','外套','裤子','裙装','鞋子','包袋','配饰','家居','其他'];
-const rules={category:[['裙装',['连衣裙','半裙','长裙','短裙','裙']],['外套',['外套','大衣','风衣','西装','夹克','羽绒','冲锋衣','马甲','皮衣']],['裤子',['裤','牛仔裤','阔腿','短裤','西裤','休闲裤','打底裤']],['鞋子',['鞋','靴','凉鞋','单鞋','乐福','运动鞋','板鞋','高跟']],['包袋',['包','托特','斜挎','双肩','手袋','钱包']],['配饰',['帽','围巾','腰带','项链','耳环','戒指','墨镜','袜']],['家居',['睡衣','家居','内衣','文胸','浴袍']],['上衣',['衬衫','T恤','t恤','tee','毛衣','针织','卫衣','背心','polo','打底衫','吊带']]],color:[['黑色',['黑','black']],['白色',['白','象牙','ivory','white']],['灰色',['灰','grey','gray']],['米色',['米','杏','奶油','cream','beige']],['蓝色',['蓝','牛仔','藏青','navy','blue']],['绿色',['绿','青','olive','green']],['红色',['红','酒红','red']],['粉色',['粉','桃','pink']],['棕色',['棕','咖','褐','卡其','brown','khaki']]],season:[['夏',['短袖','无袖','吊带','凉鞋','亚麻','冰丝','薄款','短裤']],['冬',['羽绒','羊绒','羊毛','毛呢','加绒','厚款','靴','大衣']],['四季',['四季','牛仔','基础款']],['春秋',['风衣','西装','针织','卫衣','长袖','衬衫']]]};
-let items=load(),miss=false,localImage='';
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(items))}
-function id(){return Date.now()+'-'+Math.random().toString(16).slice(2)}
-function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')}
-function detect(text,list,fb=''){let t=String(text||'').toLowerCase();let m=list.find(([,ws])=>ws.some(w=>t.includes(String(w).toLowerCase())));return m?m[0]:fb}
-function classify(t){return{category:detect(t,rules.category,'其他'),color:detect(t,rules.color,''),season:detect(t,rules.season,'春秋')}}
-function fromTitle(t,x={}){let d=classify(t);return{id:id(),title:String(t||'').trim(),category:x.category||d.category,color:x.color||d.color,season:x.season||d.season,price:x.price||'',shop:x.shop||'',date:x.date||'',image:x.image||'',tags:x.tags||[],note:x.note||'',createdAt:new Date().toISOString()}}
-function fillCats(){let all=[...new Set([...CATS,...items.map(i=>i.category).filter(Boolean)])];cat.innerHTML=all.map(c=>`<option>${esc(c)}</option>`).join('');catFilter.innerHTML='<option value="all">全部</option>'+all.map(c=>`<option>${esc(c)}</option>`).join('')}
-function render(){fillCats();nAll.textContent=items.length;nImg.textContent=items.filter(i=>i.image).length;nCat.textContent=new Set(items.map(i=>i.category).filter(Boolean)).size;let query=q.value.trim().toLowerCase(),cf=catFilter.value;let arr=items.filter(i=>{let h=[i.title,i.category,i.color,i.season,i.shop,i.note,...(i.tags||[])].join(' ').toLowerCase();return(!query||h.includes(query))&&(cf==='all'||i.category===cf)&&(!miss||!i.image)});cards.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">还没有匹配的衣物。可以先新增一件，或者从淘宝订单内容导入。</div>';document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));renderOutfit()}
-function card(i){let img=i.image?`<img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">待补图</div>';return`<article class="card"><div class="photo">${img}<span class="badge">${esc(i.image?i.category:'需补图')}</span></div><div class="meta"><p class="title">${esc(i.title)}</p><div class="small"><span>${esc(i.color||'未标色')}</span><span>${esc(i.season||'未标季节')}</span></div><button class="sub btn" data-edit="${esc(i.id)}" style="width:100%;margin-top:9px">编辑</button></div></article>`}
-function showTab(name){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===name));window.scrollTo({top:0,behavior:'smooth'})}
-function resetForm(){editId.value='';formTitle.textContent='新增衣物';title.value=color.value=price.value=imgUrl.value=tags.value=note.value='';season.value='春秋';cat.value='其他';localImage='';delBtn.style.display='none'}
-function edit(v){let i=items.find(x=>x.id===v);if(!i)return;showTab('add');formTitle.textContent='编辑衣物';editId.value=i.id;title.value=i.title||'';cat.value=i.category||'其他';color.value=i.color||'';season.value=i.season||'春秋';price.value=i.price||'';imgUrl.value=i.image&&i.image.startsWith('http')?i.image:'';tags.value=(i.tags||[]).join(', ');note.value=i.note||'';localImage=i.image&&i.image.startsWith('data:')?i.image:'';delBtn.style.display='inline-block'}
-function saveForm(){if(!title.value.trim()){toast('请先填写商品标题');return}let old=items.find(i=>i.id===editId.value),d=classify(title.value),next={...(old||{}),id:old?.id||id(),title:title.value.trim(),category:cat.value||d.category,color:color.value.trim()||d.color,season:season.value||d.season,price:price.value.trim(),image:localImage||imgUrl.value.trim()||old?.image||'',tags:tags.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),note:note.value.trim(),updatedAt:new Date().toISOString(),createdAt:old?.createdAt||new Date().toISOString()};items=old?items.map(i=>i.id===old.id?next:i):[next,...items];save();resetForm();showTab('closet');render();toast('已保存')}
-function parseRows(text){let lines=text.trim().split(/\n+/).map(s=>s.trim()).filter(Boolean),head=lines[0]||'',has=/标题|商品|图片|价格|店铺|日期/.test(head),heads=has?split(head):[],rows=has?lines.slice(1):lines;return rows.map(line=>{let c=split(line),get=n=>{let k=heads.findIndex(h=>h.includes(n));return k>=0?c[k]:''},url=c.find(x=>/^https?:\/\//i.test(x))||get('图片'),title=get('标题')||get('商品')||c.find(x=>!/^https?:\/\//i.test(x)&&!/^¥?\s?\d+(\.\d{1,2})?$/.test(x));return title?fromTitle(title,{image:url||'',price:get('价格')||c.find(x=>/^¥?\s?\d+(\.\d{1,2})?$/.test(x))||'',shop:get('店铺')||'',date:get('日期')||''}):null}).filter(Boolean)}
-function split(line){return line.split(/\t|,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(x=>x.replace(/^"|"$/g,'').trim()).filter(Boolean)}
-function pick(list){return list[Math.floor(Math.random()*list.length)]||null}
-function renderOutfit(){let s=wantSeason.value,ok=i=>s==='all'||i.season===s||i.season==='四季',slots=[['上身',pick(items.filter(i=>['上衣','外套','裙装'].includes(i.category)&&ok(i)))],['下身',pick(items.filter(i=>['裤子','裙装'].includes(i.category)&&ok(i)))],['鞋子',pick(items.filter(i=>i.category==='鞋子'&&ok(i)))]];outfitBox.innerHTML=slots.map(([name,i])=>`<div class="slot"><h3>${name}</h3>${i?.image?`<img src="${esc(i.image)}" referrerpolicy="no-referrer">`:`<div class="ph">${i?'待补图':'暂无'}</div>`}<p>${i?esc(i.title):'这个类目还没有可用衣物'}</p></div>`).join('')}
-function exportData(){let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),items},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-closet-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
-function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));q.oninput=render;catFilter.onchange=render;title.oninput=()=>{if(editId.value)return;let d=classify(title.value);cat.value=d.category;color.value=d.color;season.value=d.season};imgFile.onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{localImage=r.result;imgUrl.value='';toast('图片已加入')};r.readAsDataURL(f)};saveBtn.onclick=saveForm;resetBtn.onclick=resetForm;delBtn.onclick=()=>{if(!editId.value||!confirm('确定删除这件衣物吗？'))return;items=items.filter(i=>i.id!==editId.value);save();resetForm();showTab('closet');render();toast('已删除')};missBtn.onclick=()=>{miss=!miss;missBtn.textContent=miss?'查看全部':'只看缺图';render()};exportBtn.onclick=exportData;backup.onchange=async e=>{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text());if(!Array.isArray(data.items)){toast('备份格式不正确');return}items=data.items;save();render();toast('已导入备份')};importBtn.onclick=()=>{let arr=parseRows(importText.value);if(!arr.length){toast('没有识别到商品');return}items=[...arr,...items];save();importText.value='';showTab('closet');render();toast('已导入 '+arr.length+' 件')};sampleBtn.onclick=()=>{importText.value=['商品标题\t图片链接\t店铺\t价格\t购买日期','黑色羊毛西装外套\thttps://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800\t示例店铺\t599\t2026-01-10','浅蓝色直筒牛仔裤\thttps://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800\t示例店铺\t299\t2026-02-18','白色乐福鞋\thttps://images.unsplash.com/photo-1549298916-b41d501d3772?w=800\t示例店铺\t429\t2026-03-05'].join('\n')};mixBtn.onclick=renderOutfit;wantSeason.onchange=renderOutfit;
-fillCats();resetForm();render();
+const STORE_KEY = "iphone-personal-closet-v1";
+const CATEGORIES = [
+  "上衣",
+  "外套",
+  "裤子",
+  "裙装",
+  "鞋子",
+  "包袋",
+  "配饰",
+  "家居",
+  "其他"
+];
+const CATEGORY_RULES = [
+  ["裙装", ["连衣裙", "半裙", "长裙", "短裙", "裙"]],
+  ["外套", ["外套", "大衣", "风衣", "西装", "夹克", "羽绒", "冲锋衣", "马甲", "皮衣"]],
+  ["裤子", ["裤", "牛仔裤", "阔腿", "短裤", "西裤", "休闲裤", "打底裤"]],
+  ["鞋子", ["鞋", "靴", "凉鞋", "单鞋", "乐福", "运动鞋", "板鞋", "高跟"]],
+  ["包袋", ["包", "托特", "斜挎", "双肩", "手袋", "钱包"]],
+  ["配饰", ["帽", "围巾", "腰带", "项链", "耳环", "戒指", "墨镜", "袜"]],
+  ["家居", ["睡衣", "家居", "内衣", "文胸", "浴袍"]],
+  ["上衣", ["衬衫", "T恤", "t恤", "tee", "毛衣", "针织", "卫衣", "背心", "polo", "打底衫", "吊带"]]
+];
+const COLOR_RULES = [
+  ["黑色", ["黑", "black"]],
+  ["白色", ["白", "象牙", "ivory", "white"]],
+  ["灰色", ["灰", "grey", "gray"]],
+  ["米色", ["米", "杏", "奶油", "cream", "beige"]],
+  ["蓝色", ["蓝", "牛仔", "藏青", "navy", "blue"]],
+  ["绿色", ["绿", "青", "olive", "green"]],
+  ["红色", ["红", "酒红", "red"]],
+  ["粉色", ["粉", "桃", "pink"]],
+  ["紫色", ["紫", "purple"]],
+  ["黄色", ["黄", "姜黄", "yellow"]],
+  ["棕色", ["棕", "咖", "褐", "卡其", "brown", "khaki"]],
+  ["金属色", ["银", "金", "metallic"]]
+];
+const SEASON_RULES = [
+  ["夏", ["短袖", "无袖", "吊带", "凉鞋", "亚麻", "冰丝", "薄款", "短裤"]],
+  ["冬", ["羽绒", "羊绒", "羊毛", "毛呢", "加绒", "厚款", "靴", "大衣"]],
+  ["四季", ["四季", "牛仔", "基础款"]],
+  ["春秋", ["风衣", "西装", "针织", "卫衣", "长袖", "衬衫"]]
+];
+let items = loadItems();
+let needImageOnly = false;
+let deferredInstallPrompt = null;
+const els = {
+  tabs: document.querySelectorAll(".tab"),
+  views: document.querySelectorAll(".view"),
+  totalCount: document.querySelector("#totalCount"),
+  cleanImageCount: document.querySelector("#cleanImageCount"),
+  categoryCount: document.querySelector("#categoryCount"),
+  categoryFilter: document.querySelector("#categoryFilter"),
+  searchInput: document.querySelector("#searchInput"),
+  closetGrid: document.querySelector("#closetGrid"),
+  openAddBtn: document.querySelector("#openAddBtn"),
+  needImageBtn: document.querySelector("#needImageBtn"),
+  dialog: document.querySelector("#itemDialog"),
+  itemForm: document.querySelector("#itemForm"),
+  dialogTitle: document.querySelector("#dialogTitle"),
+  itemId: document.querySelector("#itemId"),
+  titleInput: document.querySelector("#titleInput"),
+  categoryInput: document.querySelector("#categoryInput"),
+  colorInput: document.querySelector("#colorInput"),
+  seasonInput: document.querySelector("#seasonInput"),
+  priceInput: document.querySelector("#priceInput"),
+  imageInput: document.querySelector("#imageInput"),
+  localImageInput: document.querySelector("#localImageInput"),
+  tagsInput: document.querySelector("#tagsInput"),
+  notesInput: document.querySelector("#notesInput"),
+  needsImageInput: document.querySelector("#needsImageInput"),
+  deleteItemBtn: document.querySelector("#deleteItemBtn"),
+  importText: document.querySelector("#importText"),
+  importBtn: document.querySelector("#importBtn"),
+  loadSampleBtn: document.querySelector("#loadSampleBtn"),
+  shuffleBtn: document.querySelector("#shuffleBtn"),
+  outfitBoard: document.querySelector("#outfitBoard"),
+  occasionSelect: document.querySelector("#occasionSelect"),
+  weatherSelect: document.querySelector("#weatherSelect"),
+  exportBtn: document.querySelector("#exportBtn"),
+  backupInput: document.querySelector("#backupInput"),
+  clearBtn: document.querySelector("#clearBtn"),
+  installBtn: document.querySelector("#installBtn")
+};
+function loadItems() {
+  try {
+    return JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+function saveItems() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(items));
+}
+function uid() {
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+function normalize(text) {
+  return String(text || "").trim();
+}
+function detectByRules(title, rules, fallback) {
+  const text = normalize(title).toLowerCase();
+  const matched = rules.find(([, words]) => words.some((word) => text.includes(String(word).toLowerCase())));
+  return matched ? matched[0] : fallback;
+}
+function classifyTitle(title) {
+  return {
+    category: detectByRules(title, CATEGORY_RULES, "其他"),
+    color: detectByRules(title, COLOR_RULES, ""),
+    season: detectByRules(title, SEASON_RULES, "春秋")
+  };
+}
+function itemFromTitle(title, extra = {}) {
+  const detected = classifyTitle(title);
+  return {
+    id: uid(),
+    title: normalize(title),
+    category: extra.category || detected.category,
+    color: extra.color || detected.color,
+    season: extra.season || detected.season,
+    price: extra.price || "",
+    shop: extra.shop || "",
+    purchaseDate: extra.purchaseDate || "",
+    image: extra.image || "",
+    tags: extra.tags || [],
+    notes: extra.notes || "",
+    needsImage: extra.needsImage ?? !extra.image,
+    createdAt: new Date().toISOString()
+  };
+}
+function render() {
+  renderCategoryOptions();
+  renderSummary();
+  renderCloset();
+}
+function renderCategoryOptions() {
+  const known = Array.from(new Set([...CATEGORIES, ...items.map((item) => item.category).filter(Boolean)]));
+  els.categoryFilter.innerHTML = `<option value="all">全部类目</option>${known
+    .map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`)
+    .join("")}`;
+  els.categoryInput.innerHTML = known
+    .map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`)
+    .join("");
+}
+function renderSummary() {
+  els.totalCount.textContent = items.length;
+  els.cleanImageCount.textContent = items.filter((item) => item.image && !item.needsImage).length;
+  els.categoryCount.textContent = new Set(items.map((item) => item.category).filter(Boolean)).size;
+}
+function filteredItems() {
+  const query = normalize(els.searchInput.value).toLowerCase();
+  const category = els.categoryFilter.value;
+  return items.filter((item) => {
+    const haystack = [item.title, item.category, item.color, item.season, item.shop, item.notes, ...(item.tags || [])]
+      .join(" ")
+      .toLowerCase();
+    const categoryOk = category === "all" || item.category === category;
+    const queryOk = !query || haystack.includes(query);
+    const imageOk = !needImageOnly || item.needsImage || !item.image;
+    return categoryOk && queryOk && imageOk;
+  });
+}
+function renderCloset() {
+  const visible = filteredItems();
+  if (!visible.length) {
+    els.closetGrid.innerHTML = `<div class="empty-state">还没有匹配的衣物。可以先新增一件，或者从淘宝订单内容导入。</div>`;
+    return;
+  }
+  els.closetGrid.innerHTML = visible.map(renderItemCard).join("");
+  document.querySelectorAll("[data-edit-id]").forEach((button) => {
+    button.addEventListener("click", () => openEditDialog(button.dataset.editId));
+  });
+}
+function renderItemCard(item) {
+  const image = item.image
+    ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />`
+    : `<div class="placeholder">待补图</div>`;
+  const badge = item.needsImage ? "需补物品图" : item.category;
+  return `
+<article class="item-card">
+<button data-edit-id="${escapeHtml(item.id)}" aria-label="编辑 ${escapeHtml(item.title)}">
+<div class="item-photo">
+${image}
+<span class="badge">${escapeHtml(badge)}</span>
+</div>
+<div class="item-meta">
+<p class="item-title">${escapeHtml(item.title)}</p>
+<div class="meta-row">
+<span>${escapeHtml(item.color || "未标色")}</span>
+<span>${escapeHtml(item.season || "未标季节")}</span>
+</div>
+</div>
+</button>
+</article>
+`;
+}
+function openAddDialog(prefill = {}) {
+  els.dialogTitle.textContent = "新增衣物";
+  els.itemForm.reset();
+  els.itemId.value = "";
+  els.deleteItemBtn.hidden = true;
+  els.titleInput.value = prefill.title || "";
+  if (prefill.title) {
+    const detected = classifyTitle(prefill.title);
+    els.categoryInput.value = detected.category;
+    els.colorInput.value = detected.color;
+    els.seasonInput.value = detected.season;
+  }
+  els.needsImageInput.checked = !prefill.image;
+  els.imageInput.value = prefill.image || "";
+  els.dialog.showModal();
+}
+function openEditDialog(id) {
+  const item = items.find((entry) => entry.id === id);
+  if (!item) return;
+  els.dialogTitle.textContent = "编辑衣物";
+  els.itemForm.reset();
+  els.itemId.value = item.id;
+  els.titleInput.value = item.title || "";
+  els.categoryInput.value = item.category || "其他";
+  els.colorInput.value = item.color || "";
+  els.seasonInput.value = item.season || "春秋";
+  els.priceInput.value = item.price || "";
+  els.imageInput.value = item.image && !item.image.startsWith("data:") ? item.image : "";
+  els.tagsInput.value = (item.tags || []).join(", ");
+  els.notesInput.value = item.notes || "";
+  els.needsImageInput.checked = Boolean(item.needsImage);
+  els.deleteItemBtn.hidden = false;
+  els.dialog.showModal();
+}
+function formToItem(existing) {
+  return {
+    ...(existing || {}),
+    id: existing?.id || uid(),
+    title: normalize(els.titleInput.value),
+    category: els.categoryInput.value || "其他",
+    color: normalize(els.colorInput.value),
+    season: els.seasonInput.value || "春秋",
+    price: normalize(els.priceInput.value),
+    image: normalize(els.imageInput.value) || existing?.image || "",
+    tags: normalize(els.tagsInput.value)
+      .split(/[,，]/)
+      .map((tag) => tag.trim())
+      .filter(Boolean),
+    notes: normalize(els.notesInput.value),
+    needsImage: els.needsImageInput.checked,
+    updatedAt: new Date().toISOString(),
+    createdAt: existing?.createdAt || new Date().toISOString()
+  };
+}
+async function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+function parseImportText(text) {
+  const lines = normalize(text)
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const header = lines[0] || "";
+  const hasHeader = /标题|商品|图片|主图|链接|价格|店铺|日期/.test(header);
+  const headerCells = hasHeader ? splitRow(header) : [];
+  const rows = hasHeader ? lines.slice(1) : lines;
+  return rows
+    .map((line) => {
+      const cells = splitRow(line);
+      if (!cells.length) return null;
+      const fromHeader = (name) => {
+        const index = headerCells.findIndex((cell) => cell.includes(name));
+        return index >= 0 ? cells[index] : "";
+      };
+      const urls = extractUrls(line);
+      const imageHeader = fromHeader("图片") || fromHeader("主图");
+      const headerUrl = extractUrls(imageHeader)[0] || "";
+      const imageUrl = headerUrl || urls.find(isLikelyImageUrl) || "";
+      const productUrl = urls.find((url) => url !== imageUrl) || "";
+      const title =
+        fromHeader("标题") ||
+        fromHeader("商品") ||
+        cells.find((cell) => !extractUrls(cell).length && !looksLikePrice(cell)) ||
+        titleFromLine(line);
+      if (!title || title.length < 2) return null;
+      return itemFromTitle(title, {
+        image: imageUrl,
+        price: fromHeader("价格") || cells.find(looksLikePrice) || "",
+        shop: fromHeader("店铺") || "",
+        purchaseDate: fromHeader("日期") || "",
+        notes: productUrl ? `商品链接：${productUrl}` : "",
+        needsImage: !imageUrl
+      });
+    })
+    .filter(Boolean);
+}
+function splitRow(line) {
+  return line
+    .split(/\t|,(?=(?:(?:[^"]*"){2})*[^"]*$)|\s{2,}/)
+    .map((cell) => cell.replace(/^"|"$/g, "").trim())
+    .filter(Boolean);
+}
+function looksLikePrice(value) {
+  return /^¥?\s?\d+(\.\d{1,2})?$/.test(String(value).trim());
+}
+function extractUrls(text) {
+  return Array.from(String(text || "").matchAll(/https?:\/\/[^\s"'<>]+/gi), (match) =>
+match[0].replace(/[),，。；;]+$/g, "")
+  );
+}
+function isLikelyImageUrl(url) {
+  return /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(url) || /(^https?:\/\/)?([^/]+\.)?(alicdn|tbcdn)\.com\/(imgextra|bao\/uploaded|i\d)\//i.test(url);
+}
+function titleFromLine(line) {
+  return normalize(line)
+    .replace(/https?:\/\/[^\s"'<>]+/gi, "")
+    .replace(/¥?\s?\d+(\.\d{1,2})?/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function pickOutfit() {
+  const season = els.weatherSelect.value;
+  const pools = {
+    upper: items.filter((item) => ["上衣", "外套", "裙装"].includes(item.category)),
+    lower: items.filter((item) => ["裤子", "裙装"].includes(item.category)),
+    shoes: items.filter((item) => item.category === "鞋子")
+  };
+  Object.keys(pools).forEach((key) => {
+    if (season !== "all") {
+      pools[key] = pools[key].filter((item) => item.season === season || item.season === "四季");
+    }
+  });
+  const selected = {
+    upper: randomOne(pools.upper),
+    lower: randomOne(pools.lower),
+    shoes: randomOne(pools.shoes)
+  };
+  renderOutfit(selected);
+}
+function randomOne(list) {
+  if (!list.length) return null;
+  return list[Math.floor(Math.random() * list.length)];
+}
+function renderOutfit(selected = {}) {
+  const slots = [
+    ["上身", selected.upper],
+    ["下身", selected.lower],
+    ["鞋子", selected.shoes]
+  ];
+  els.outfitBoard.innerHTML = slots
+    .map(([label, item]) => {
+      const visual = item?.image
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" />`
+        : `<div class="placeholder">${item ? "待补图" : "暂无"}</div>`;
+      return `
+<article class="outfit-slot">
+<h3>${label}</h3>
+${visual}
+<p class="outfit-name">${item ? escapeHtml(item.title) : "这个类目还没有可用衣物"}</p>
+</article>
+`;
+    })
+    .join("");
+}
+function exportBackup() {
+  const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), items }, null, 2)], {
+    type: "application/json"
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `my-closet-${new Date().toISOString().slice(0, 10)}.json`;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+function bindEvents() {
+  els.tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      els.tabs.forEach((entry) => entry.classList.remove("active"));
+      els.views.forEach((view) => view.classList.remove("active"));
+      tab.classList.add("active");
+      document.querySelector(`#${tab.dataset.view}`).classList.add("active");
+    });
+  });
+  els.searchInput.addEventListener("input", renderCloset);
+  els.categoryFilter.addEventListener("change", renderCloset);
+  els.openAddBtn.addEventListener("click", () => openAddDialog());
+  els.needImageBtn.addEventListener("click", () => {
+    needImageOnly = !needImageOnly;
+    els.needImageBtn.textContent = needImageOnly ? "查看全部" : "只看缺图";
+    renderCloset();
+  });
+  els.titleInput.addEventListener("input", () => {
+    if (els.itemId.value) return;
+    const detected = classifyTitle(els.titleInput.value);
+    els.categoryInput.value = detected.category;
+    els.colorInput.value = detected.color;
+    els.seasonInput.value = detected.season;
+  });
+  els.localImageInput.addEventListener("change", async () => {
+    const file = els.localImageInput.files?.[0];
+    if (!file) return;
+    const dataUrl = await fileToDataUrl(file);
+    els.imageInput.value = "";
+    els.imageInput.dataset.localImage = dataUrl;
+    els.needsImageInput.checked = false;
+  });
+  els.itemForm.addEventListener("submit", () => {
+    const existing = items.find((item) => item.id === els.itemId.value);
+    const next = formToItem(existing);
+    if (els.imageInput.dataset.localImage) {
+      next.image = els.imageInput.dataset.localImage;
+      delete els.imageInput.dataset.localImage;
+    }
+    if (existing) {
+      items = items.map((item) => (item.id === existing.id ? next : item));
+    } else {
+      items.unshift(next);
+    }
+    saveItems();
+    render();
+  });
+  els.deleteItemBtn.addEventListener("click", () => {
+    const id = els.itemId.value;
+    if (!id || !confirm("确定删除这件衣物吗？")) return;
+    items = items.filter((item) => item.id !== id);
+    saveItems();
+    els.dialog.close();
+    render();
+  });
+  els.importBtn.addEventListener("click", () => {
+    const parsed = parseImportText(els.importText.value);
+    if (!parsed.length) {
+      alert("没有识别到可导入的商品。请至少提供商品标题。");
+      return;
+    }
+    items = [...parsed, ...items];
+    saveItems();
+    els.importText.value = "";
+    alert(`已导入 ${parsed.length} 件衣物。`);
+    render();
+  });
+  els.loadSampleBtn.addEventListener("click", () => {
+    els.importText.value = [
+      "商品标题\t图片链接\t店铺\t价格\t购买日期",
+      "黑色羊毛西装外套\thttps://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800\t示例店铺\t599\t2026-01-10",
+      "浅蓝色直筒牛仔裤\thttps://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800\t示例店铺\t299\t2026-02-18",
+      "白色乐福鞋\thttps://images.unsplash.com/photo-1549298916-b41d501d3772?w=800\t示例店铺\t429\t2026-03-05"
+    ].join("\n");
+  });
+  els.shuffleBtn.addEventListener("click", pickOutfit);
+  els.exportBtn.addEventListener("click", exportBackup);
+  els.backupInput.addEventListener("change", async () => {
+    const file = els.backupInput.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const backup = JSON.parse(text);
+    if (!Array.isArray(backup.items)) {
+      alert("备份文件格式不正确。");
+      return;
+    }
+    items = backup.items;
+    saveItems();
+    render();
+  });
+  els.clearBtn.addEventListener("click", () => {
+    if (!confirm("确定清空本机衣柜吗？建议先导出备份。")) return;
+    items = [];
+    saveItems();
+    render();
+  });
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    els.installBtn.hidden = false;
+  });
+  els.installBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    els.installBtn.hidden = true;
+  });
+}
+bindEvents();
+render();
+renderOutfit();
 </script>
 </body>
 </html>
